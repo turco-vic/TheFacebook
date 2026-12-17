@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('FAQ')}"></head>
+<body>
+<div class="page">
+  <div th:replace="~{fragments/layout :: topbarPublic}"></div>
+  <div class="main"><div class="inner">
+  <div class="wrap">
+    <div th:replace="~{fragments/layout :: sidebarPublic}"></div>
+    <div class="content">
+      <div class="page-title"><span>FAQ</span></div>
+      <div class="content-body">
+        <h1>[ Frequently Asked Questions ]</h1>
+        <dl class="faq">
+          <dt>What is Thefacebook?</dt>
+          <dd>An online directory that connects people at schools through social networks.</dd>
+          <dt>Who can register?</dt>
+          <dd>Anyone with a valid school email address.</dd>
+          <dt>Why do I need a school email?</dt>
+          <dd>So we know you really belong to your school's network.</dd>
+          <dt>What is a poke?</dt>
+          <dd>A way to say hi. We didn't think it would be cool to have a feature without any specific purpose, so here it is.</dd>
+          <dt>Who can see my profile?</dt>
+          <dd>You decide. Go to My Privacy after logging in.</dd>
+          <dt>What are "global" and "social net"?</dt>
+          <dd>Coming soon.</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+  <div th:replace="~{fragments/layout :: footer}"></div>
+  </div></div>
+</div>
+</body>
+</html>

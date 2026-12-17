@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('About')}"></head>
+<body>
+<div class="page">
+  <div th:replace="~{fragments/layout :: topbarPublic}"></div>
+  <div class="main"><div class="inner">
+  <div class="wrap">
+    <div th:replace="~{fragments/layout :: sidebarPublic}"></div>
+    <div class="content">
+      <div class="page-title"><span>About Thefacebook</span></div>
+      <div class="content-body">
+        <h1>[ About Thefacebook ]</h1>
+        <h3>The Project</h3>
+        <p>This is a study clone of the original thefacebook, launched on February 4, 2004.
+        It was built to learn Java 21 and Spring Boot in practice: entities, services, security and database.</p>
+        <p>It has no connection with Meta. All data here is fictional.</p>
+        <h3>The Team</h3>
+        <p><b>Enzo Turcovic</b> &nbsp; Founder, Master and Commander, Back-end.<br>
+        <b>Claude</b> &nbsp; Templates and Style.</p>
+      </div>
+    </div>
+  </div>
+  <div th:replace="~{fragments/layout :: footer}"></div>
+  </div></div>
+</div>
+</body>
+</html>

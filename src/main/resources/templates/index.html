@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Welcome')}"></head>
+<body>
+<div class="page">
+  <div th:replace="~{fragments/layout :: topbarPublic}"></div>
+  <div class="main"><div class="inner">
+  <div class="wrap">
+    <div th:replace="~{fragments/layout :: sidebarPublic}"></div>
+    <div class="content">
+      <div class="page-title"><span>Welcome to Thefacebook!</span></div>
+      <div class="content-body">
+        <h1>[ Welcome to Thefacebook ]</h1>
+        <p>Thefacebook is an online directory that connects people through social networks at colleges.</p>
+        <p>We have opened up Thefacebook for popular consumption at <b>SENAI</b>.</p>
+        <p style="margin-bottom:0">You can use Thefacebook to:</p>
+        <ul>
+          <li>Search for people at your school</li>
+          <li>Find out who are in your classes</li>
+          <li>Look up your friends' friends</li>
+          <li>See a visualization of your social network</li>
+        </ul>
+        <p>To get started, click below to register. If you have already registered, you can log in.</p>
+        <div class="center-buttons">
+          <a class="btn" th:href="@{/register}">Register</a>
+          <a class="btn" href="#email" onclick="document.getElementById('email').focus();return false;">Login</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div th:replace="~{fragments/layout :: footer}"></div>
+  </div></div>
+</div>
+</body>
+</html>

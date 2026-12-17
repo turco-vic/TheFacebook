@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- <head> comum: use com th:replace="~{fragments/layout :: head('Título')}" -->
+<head th:fragment="head(title)">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="'thefacebook | ' + ${title}">thefacebook</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<!-- barra superior para visitantes -->
+<div th:fragment="topbarPublic" class="topbar">
+  <div class="inner">
+    <div class="logo"><a th:href="@{/}"><span class="bracket">[</span> <span class="name">thefacebook</span> <span class="bracket">]</span></a></div>
+    <div class="topnav">
+      <a th:href="@{/}">login</a>
+      <a th:href="@{/register}">register</a>
+      <a th:href="@{/about}">about</a>
+      <a th:href="@{/faq}">faq</a>
+    </div>
+  </div>
+</div>
+
+<!-- barra superior para usuário logado (usada a partir da Fase 2) -->
+<div th:fragment="topbarUser" class="topbar">
+  <div class="inner">
+    <div class="logo"><a th:href="@{/home}"><span class="bracket">[</span> <span class="name">thefacebook</span> <span class="bracket">]</span></a></div>
+    <div class="topnav">
+      <a th:href="@{/home}">home</a>
+      <a th:href="@{/search}">search</a>
+      <span class="disabled">global</span>
+      <span class="disabled">social net</span>
+      <a th:href="@{/invite}">invite</a>
+      <a th:href="@{/faq}">faq</a>
+      <a th:href="@{/logout}">logout</a>
+    </div>
+  </div>
+</div>
+
+<!-- menu lateral para visitantes: formulário de login -->
+<div th:fragment="sidebarPublic" class="sidebar">
+  <div class="side-box">
+    <form th:action="@{/login}" method="post">
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email">
+      <label for="password">Password:</label>
+      <input type="password" id="password" name="password">
+      <div class="btn-row">
+        <a class="btn" th:href="@{/register}">register</a>
+        <button type="submit">login</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- menu lateral para usuário logado (usado a partir da Fase 2) -->
+<div th:fragment="sidebarUser" class="sidebar">
+  <div class="side-box quick-search">
+    <form th:action="@{/search}" method="get">
+      <input type="text" name="q">
+      <span>quick search</span><button type="submit">go</button>
+    </form>
+  </div>
+  <div class="side-box">
+    <ul>
+      <li><a th:href="@{/profile/me}">My Profile</a> [ <a th:href="@{/profile/edit}">edit</a> ]</li>
+      <li><a th:href="@{/friends}">My Friends</a></li>
+      <li><a th:href="@{/parties}">My Parties</a></li>
+      <li><a th:href="@{/messages}">My Messages</a></li>
+      <li><a th:href="@{/account}">My Account</a></li>
+      <li><a th:href="@{/privacy}">My Privacy</a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- rodapé -->
+<div th:fragment="footer" class="footer">
+  <a th:href="@{/about}">about</a>
+  <a th:href="@{/faq}">faq</a>
+  <br>
+  a Enzo Turcovic production
+  <br>
+  Thefacebook &copy; 2004 · clone para estudo, sem ligação com a Meta
+</div>
+
+</body>
+</html>
